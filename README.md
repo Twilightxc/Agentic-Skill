@@ -40,28 +40,28 @@ Agentic-Skill/
 
 ## Install
 
-Install just the `skills/` folder into your own project (replace `<GITHUB_OWNER>` once this repo is pushed to GitHub):
+Install just the `skills/` folder into your own project:
 
 **Option 1 — `degit` (recommended: no script execution, no git history)**
 ```sh
-npx degit <GITHUB_OWNER>/Agentic-Skill/skills skills
+npx degit Twilightxc/Agentic-Skill/skills skills
 ```
 Requires Node.js. Pulls only the `skills/` folder and doesn't run any repo-provided code.
 
 **Option 2 — install script**
 ```powershell
 # Windows PowerShell
-irm https://raw.githubusercontent.com/<GITHUB_OWNER>/Agentic-Skill/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/Twilightxc/Agentic-Skill/main/install.ps1 | iex
 ```
 ```sh
 # macOS/Linux
-curl -fsSL https://raw.githubusercontent.com/<GITHUB_OWNER>/Agentic-Skill/main/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/Twilightxc/Agentic-Skill/main/install.sh | bash
 ```
 Trade-off: piping a remote script into your shell executes it with your privileges. Review [install.ps1](install.ps1) / [install.sh](install.sh) first, or download and inspect before running — don't pipe scripts from sources you haven't vetted.
 
 **Option 3 — manual clone**
 ```sh
-git clone https://github.com/<GITHUB_OWNER>/Agentic-Skill.git
+git clone https://github.com/Twilightxc/Agentic-Skill.git
 cp -r Agentic-Skill/skills ./skills   # PowerShell: Copy-Item -Recurse Agentic-Skill/skills ./skills
 rm -rf Agentic-Skill                  # PowerShell: Remove-Item -Recurse -Force Agentic-Skill
 ```

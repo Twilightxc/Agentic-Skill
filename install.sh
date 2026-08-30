@@ -3,7 +3,7 @@
 # Usage: ./install.sh [--ref <branch|tag>] [--dest <folder>]
 set -euo pipefail
 
-REPO="https://github.com/<GITHUB_OWNER>/Agentic-Skill.git"
+REPO="https://github.com/Twilightxc/Agentic-Skill.git"
 REF="main"
 DEST="skills"
 

@@ -12,7 +12,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Repo = "https://github.com/<GITHUB_OWNER>/Agentic-Skill.git"
+$Repo = "https://github.com/Twilightxc/Agentic-Skill.git"
 
 if (Test-Path $Destination) {
     throw "'$Destination' already exists in the current directory. Remove it or pass -Destination <name>."
