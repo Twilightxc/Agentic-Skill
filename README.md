@@ -25,8 +25,7 @@ Agentic-Skill/
 │   ├── iot-embedded/SKILL.md         # RTOS, power, sensor firmware, and OTA
 │   ├── iot-protocols/SKILL.md        # MQTT/CoAP/LoRaWAN/Zigbee/BLE trade-offs
 │   └── iot-security/SKILL.md         # Device identity, secure boot, OTA integrity
-├── GEMINI.md                          # Legacy monolithic prompt (superseded by skills/)
-├── # 🤖 GEMINI GLOBAL CLI DIRECTIVES.txt  # Legacy condensed CLI router (superseded by skills/global_router.md)
+skills/global_router.md)
 ├── install.sh                        # POSIX installer: copies skills/ into another project
 ├── install.ps1                       # PowerShell installer: copies skills/ into another project
 ├── CONTRIBUTING.md
