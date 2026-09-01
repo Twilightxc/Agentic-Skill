@@ -11,18 +11,20 @@ This repository is not a compiled software project — it is a collection of `.m
 ```
 Agentic-Skill/
 ├── skills/
-│   ├── README.md                # Trigger/job reference table for every skill file
-│   ├── global_router.md         # Core identity, tone, interaction protocol, skill index (always loaded)
-│   ├── skill_architect.md       # System/component design & resiliency (load on demand)
-│   ├── skill_polyglot_coder.md  # Writing/reviewing/debugging code (load on demand)
-│   ├── skill_security.md        # Trust boundaries, crypto, OWASP (load on demand)
-│   ├── skill_cs_theory.md       # Conceptual/theoretical CS questions (load on demand)
-│   ├── skill_docs_architect.md  # Generating/reviewing project doc files (load on demand)
-│   ├── skill_backend.md         # API design & data-layer patterns (load on demand)
-│   ├── skill_frontend.md        # Component/state architecture & real-time UI (load on demand)
-│   ├── skill_iot_embedded.md    # RTOS/power/sensor firmware & OTA patterns (load on demand)
-│   ├── skill_iot_protocols.md   # MQTT/CoAP/LoRaWAN/Zigbee/BLE trade-offs (load on demand)
-│   └── skill_iot_security.md    # Device identity, secure boot, OTA integrity (load on demand)
+│   ├── README.md                     # Trigger/job reference table
+│   ├── global_router.md              # Repository-local routing guidance
+│   ├── architecture/SKILL.md         # System/component design and resiliency
+│   ├── polyglot-coder/SKILL.md       # Writing, reviewing, and debugging code
+│   ├── security/SKILL.md             # Trust boundaries, crypto, and OWASP
+│   ├── cs-theory/SKILL.md            # Conceptual/theoretical CS questions
+│   ├── docs-architecture/SKILL.md    # Documentation and AI project context
+│   ├── requirements/SKILL.md         # Requirements-to-specification conversion
+│   ├── project-organizer/SKILL.md    # File and Markdown organization
+│   ├── backend/SKILL.md              # API design and persistence patterns
+│   ├── frontend/SKILL.md             # UI, state, real-time UX, accessibility
+│   ├── iot-embedded/SKILL.md         # RTOS, power, sensor firmware, and OTA
+│   ├── iot-protocols/SKILL.md        # MQTT/CoAP/LoRaWAN/Zigbee/BLE trade-offs
+│   └── iot-security/SKILL.md         # Device identity, secure boot, OTA integrity
 ├── GEMINI.md                          # Legacy monolithic prompt (superseded by skills/)
 ├── # 🤖 GEMINI GLOBAL CLI DIRECTIVES.txt  # Legacy condensed CLI router (superseded by skills/global_router.md)
 ├── install.sh                        # POSIX installer: copies skills/ into another project
@@ -34,21 +36,44 @@ Agentic-Skill/
 
 ## How It Works
 
-- `skills/global_router.md` is always loaded as the base system instruction — it carries identity, tone, and the global interaction protocol.
-- Each `skills/skill_*.md` is loaded on demand: its first line is a `**Trigger:**` statement declaring exactly when it applies, and `global_router.md`'s Skill Index table maps domains to files.
-- Loading is progressive — only the router loads by default; skill bodies load only when their trigger condition is met, keeping the resident context small.
+- Each `skills/<skill-name>/SKILL.md` is a portable Agent Skill with YAML `name` and `description` metadata for discovery.
+- Install the library through the `skills` CLI to make the skills available to supported agents, including GitHub Copilot and Claude Code.
+- `skills/global_router.md` remains repository-local routing guidance for runtimes that support progressive loading; it is not itself a portable installed skill.
 
 ## Install
 
-Install just the `skills/` folder into your own project:
+Install the skills for all projects and supported local agents:
 
-**Option 1 — `degit` (recommended: no script execution, no git history)**
 ```sh
-npx degit Twilightxc/Agentic-Skill/skills skills
+npx skills add Twilightxc/Agentic-Skill -g
 ```
-Requires Node.js. Pulls only the `skills/` folder and doesn't run any repo-provided code.
 
-**Option 2 — install script**
+Install only selected skills or target GitHub Copilot explicitly:
+
+```sh
+npx skills add Twilightxc/Agentic-Skill --skill architecture --skill polyglot-coder -g
+npx skills add Twilightxc/Agentic-Skill --all -g --agent github-copilot
+```
+
+The CLI discovers the `SKILL.md` files, installs them into each supported agent's skill directory, and uses each skill's `name` and `description` for visibility and matching.
+
+### Update or Remove
+
+After this repository publishes a skill change, update installed global skills with:
+
+```sh
+npx skills update -g
+```
+
+To remove a skill that is no longer needed:
+
+```sh
+npx skills remove -g architecture
+```
+
+`npx skills update -g` updates an installed skill in place; removal is only required when retiring a skill or intentionally replacing it with a differently named skill. The `skills` CLI has no mechanism to push automatic notifications into an agent session. Surface update notices through release notes, repository notifications, or a project-specific startup check that prompts the user to run the update command.
+
+### Legacy Installation Methods
 ```powershell
 # Windows PowerShell
 irm https://raw.githubusercontent.com/Twilightxc/Agentic-Skill/main/install.ps1 | iex
@@ -68,8 +93,8 @@ rm -rf Agentic-Skill                  # PowerShell: Remove-Item -Recurse -Force 
 
 ### After Installing
 
-1. Point your agent runtime's system instruction at `skills/global_router.md` (the path you installed to).
-2. Confirm your runtime supports on-demand file loading (retrieval-style system prompting) so `skill_*.md` files load only when their `Trigger` condition is met.
+1. Verify installed skills: `npx skills list -g`.
+2. Describe a matching task in a supported agent; it uses the installed skill's `name` and `description` for discovery.
 3. Add new skills by following [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## How to Use It
@@ -78,16 +103,18 @@ Once the router is wired up, you don't invoke skill files directly — describe 
 
 | You ask... | Skill(s) loaded |
 |---|---|
-| "Design a checkout service with retry/fallback for payment calls" | `skill_architect.md` |
-| "Review this Python function for bugs" | `skill_polyglot_coder.md` |
-| "How should I store user passwords?" | `skill_security.md` |
-| "Explain how TCP's three-way handshake works" | `skill_cs_theory.md` |
-| "Generate the Core doc batch: README, CONTRIBUTING, LICENSE" | `skill_docs_architect.md` |
-| "Design and implement an authenticated payments API" | `skill_architect.md` + `skill_polyglot_coder.md` + `skill_security.md` |
-| "Design the ingestion API for 50,000 devices sending telemetry every minute" | `skill_backend.md` + `skill_iot_protocols.md` |
-| "Write the firmware task that reads a temperature sensor and sleeps between samples" | `skill_iot_embedded.md` |
-| "How do I sign and verify OTA firmware updates?" | `skill_iot_security.md` |
-| "Build the live device-status dashboard" | `skill_frontend.md` |
+| "Design a checkout service with retry/fallback for payment calls" | `architecture` |
+| "Review this Python function for bugs" | `polyglot-coder` |
+| "How should I store user passwords?" | `security` |
+| "Explain how TCP's three-way handshake works" | `cs-theory` |
+| "Generate the Core doc batch: README, CONTRIBUTING, LICENSE" | `docs-architecture` |
+| "Turn these notes into requirements.md" | `requirements` |
+| "Organize this repository's docs and folders" | `project-organizer` |
+| "Design and implement an authenticated payments API" | `architecture` + `polyglot-coder` + `security` |
+| "Design the ingestion API for 50,000 devices sending telemetry every minute" | `backend` + `iot-protocols` |
+| "Write the firmware task that reads a temperature sensor and sleeps between samples" | `iot-embedded` |
+| "How do I sign and verify OTA firmware updates?" | `iot-security` |
+| "Build the live device-status dashboard" | `frontend` |
 
 See [skills/README.md](skills/README.md) for the full trigger/job reference for every skill, and [CONTRIBUTING.md](CONTRIBUTING.md) when a task doesn't match any existing skill and you need to add one.
 
