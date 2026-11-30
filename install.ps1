@@ -19,12 +19,12 @@ if (Test-Path $Destination) {
 }
 
 $temp = Join-Path ([System.IO.Path]::GetTempPath()) "agentic-skill-$([guid]::NewGuid())"
-git clone --quiet --depth 1 --branch $Ref $Repo $temp
-if ($LASTEXITCODE -ne 0) {
-    throw "git clone failed (exit code $LASTEXITCODE)"
-}
 
 try {
+    git clone --quiet --depth 1 --branch $Ref $Repo $temp
+    if ($LASTEXITCODE -ne 0) {
+        throw "git clone failed (exit code $LASTEXITCODE)"
+    }
     Copy-Item -Path (Join-Path $temp "skills") -Destination $Destination -Recurse
 } finally {
     Remove-Item -Path $temp -Recurse -Force -ErrorAction SilentlyContinue

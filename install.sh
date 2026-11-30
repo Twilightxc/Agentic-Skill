@@ -9,8 +9,10 @@ DEST="skills"
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    --ref) REF="$2"; shift 2 ;;
-    --dest) DEST="$2"; shift 2 ;;
+    --ref|--dest)
+      if [[ $# -lt 2 ]]; then echo "Missing value for $1" >&2; exit 1; fi
+      if [[ "$1" == "--ref" ]]; then REF="$2"; else DEST="$2"; fi
+      shift 2 ;;
     *) echo "Unknown option: $1" >&2; exit 1 ;;
   esac
 done
